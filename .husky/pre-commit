@@ -1,0 +1,11 @@
+# Get only currently staged files (Added, Copied, Modified, Renamed)
+STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACMR)
+
+# Exit early if nothing is staged
+[ -z "$STAGED_FILES" ] && exit 0
+
+# formatting files
+npm run format $STAGED_FILES
+
+# Re-add only those exact files
+echo "$STAGED_FILES" | xargs git add

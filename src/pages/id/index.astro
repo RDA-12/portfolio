@@ -1,0 +1,11 @@
+---
+import Base from "@/layouts/Base.astro"
+import { getLangFromUrl, useTranslations } from "@/i18n/utils"
+
+const lang = getLangFromUrl(Astro.url)
+const t = useTranslations(lang)
+---
+
+<Base>
+  <p class="text-4xl">{t("welcome")}</p>
+</Base>
