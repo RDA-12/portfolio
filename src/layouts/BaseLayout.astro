@@ -9,6 +9,7 @@ const t = useTranslations(lang)
 const title = "Ridwan Dwi Adani | Software Engineer"
 const canonicalUrl = "https://ridwandwiadani.my.id"
 const faviconSrc = favicon.src
+const GTMID = "GTM-TWB7WW7S"
 ---
 
 <html lang={lang}>
@@ -46,6 +47,17 @@ const faviconSrc = favicon.src
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={t("description")} />
     <meta name="twitter:image" content={faviconSrc} />
+    <script
+      async
+      src=`https://www.googletagmanager.com/gtm.js?id=${GTMID}`
+    ></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || []
+      function gtag() {
+        dataLayer.push(arguments)
+      }
+      gtag("js", new Date())
+    </script>
   </head>
   <body class="h-dvh w-dvw flex flex-col items-center">
     <main class="max-w-2xl flex flex-col gap-8 lg:py-8 lg:px-4 p-4">
