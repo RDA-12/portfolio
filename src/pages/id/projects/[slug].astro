@@ -1,0 +1,24 @@
+---
+import { getProjectsCollectionKey } from "@/content.config"
+import ProjectLayout from "@/layouts/ProjectLayout.astro"
+import { getCollection, render } from "astro:content"
+
+export async function getStaticPaths() {
+  const projects = await getCollection(getProjectsCollectionKey("id"))
+  return projects.map((project) => ({
+    params: { slug: project.data.slug },
+    props: { project },
+  }))
+}
+
+const { project } = Astro.props
+const { data } = project
+if (data.redirectTo) {
+  return Astro.redirect(data.redirectTo, 307)
+}
+const { Content } = await render(project)
+---
+
+<ProjectLayout project={data}>
+  <Content />
+</ProjectLayout>

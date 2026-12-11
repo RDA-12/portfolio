@@ -1,0 +1,35 @@
+---
+title: MyHazim
+slug: my-hazim
+description: MyHazim is an interactive mobile application designed to assist Indonesian children developing their speech, from simple vocabulary to complete sentences
+pubDate: 2026-12-11
+updatedDate: 2026-12-11
+thumbnailUrl: /projects/my-hazim/thumbnail.png
+---
+
+## Summary
+
+MyHazim is an interactive mobile application designed to assist Indonesian children developing their speech, from simple vocabulary to complete sentences.
+It has 7 progressive levels with various quiz types, from simple multi-choices to speech articulation.
+I was in charge of developing this app from scratch until it was published. I used Flutter to develop this app.
+
+## Featured Features
+
+- Speech assessment
+- Offline-first
+- Subscription with Xendit integration
+
+## Technical Challenges
+
+### Saving big assets (audios and images) in local
+
+There are many assets that need to be saved within the apps so the applications can be used when no internet connection exists. At first, I was just including all the assets within Flutter’s assets. But, the app is too large to be published to Play Store and App Store. So, eventually, I uploaded all the assets to Google Cloud Storage with a simple versioning json file so we don’t need to update the app to just update the assets.
+
+### Offline-first approach
+
+This app is meant to be used without internet connection. Beside the assets that need to be downloaded, the material for each level needs to be stored locally too. So, i decided to use Room as a local database which will store users progress and push to Firestore when an internet connection is available.
+
+### Localized (Indonesia) Speech Assesment
+
+This app needs to evaluate children's speech articulation. A simple approach is to use localized Speech-to-Text (STT). Get the last word the STT recognized and check against
+the correct word.

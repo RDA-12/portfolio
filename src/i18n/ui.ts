@@ -17,6 +17,9 @@ const en = {
   workExperiencesTitle: "Work Experiences",
   skillsTitle: "Skills",
   educationsTitle: "Educations",
+  projectsTitle: "Featured Projects",
+  seeDetail: "See detail",
+  back: "Back",
 } as const
 
 const id: Record<keyof typeof en, string> = {
@@ -31,6 +34,9 @@ const id: Record<keyof typeof en, string> = {
   workExperiencesTitle: "Pengalaman Kerja",
   skillsTitle: "Skills",
   educationsTitle: "Pendidikan",
+  projectsTitle: "Featured Projects",
+  seeDetail: "Lihat detail",
+  back: "Kembali",
 } as const
 
 export const ui = {

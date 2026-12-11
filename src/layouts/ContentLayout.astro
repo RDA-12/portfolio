@@ -1,0 +1,60 @@
+---
+import "../styles/global.css"
+import { getLangFromUrl, useTranslations } from "../i18n/utils"
+import favicon from "@/assets/favicon.svg"
+
+type Props = {
+  title: string
+  slug: string
+  thumbnailUrl: string
+}
+
+const lang = getLangFromUrl(Astro.url)
+const t = useTranslations(lang)
+
+const { title, slug, thumbnailUrl } = Astro.props
+const canonicalUrl = "https://ridwandwiadani.my.id/" + slug
+---
+
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+    <!-- Primary meta -->
+    <title>{title}</title>
+    <meta name="description" content={t("description")} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={`${canonicalUrl}/en`} />
+    <link rel="alternate" hreflang="id" href={`${canonicalUrl}/id`} />
+
+    <!-- Robots -->
+    <meta name="robots" content={"index, follow"} />
+    <meta
+      name="googlebot"
+      content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+    />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={t("description")} />
+    <meta property="og:site_name" content={title} />
+    <meta property="og:locale" content={lang} />
+    <meta property="og:image" content={thumbnailUrl} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content={"summary_large_image"} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={t("description")} />
+    <meta name="twitter:image" content={thumbnailUrl} />
+  </head>
+  <body class="size-full flex flex-col items-center">
+    <div class="typeset typeset-docs max-w-[42em]">
+      <slot />
+    </div>
+  </body>
+</html>

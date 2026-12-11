@@ -1,0 +1,27 @@
+---
+title: Kamar Gadget ERP
+slug: kamar-gadget-erp
+description: Multi-branch ERP system for electronics retail in Bandung, includes modules for finance, accounting, inventory, sale, and purchasing
+pubDate: 2026-12-11
+updatedDate: 2026-12-11
+thumbnailUrl: /projects/kamar-gadget-erp/thumbnail.png
+---
+
+## Summary
+
+A comprehensive ERP system, built for multi-branch gadget retail and repair. This project includes RestAPI, Web App, and Mobile App.
+I was in charge of developing every layer of the system.
+I used FastAPI with PostgreSQL for the backend and deployed it to VPS, Flutter with BLoC for the mobile app, and NextJS with Zustand for the Web App.
+
+## Featured Features
+
+- Multi-branch with HQ control
+- Automated double-entry accounting
+- Complete inventory, purchase, and sale management
+- Mobile POS app for general sale, trade-in, and repair
+
+## Technical Challenges
+
+### Financial precision
+
+double-typed (or float in Python) have floating-point round errors which makes it unreliable for financial data. So, I decided to use decimal type to ensure high financial data accuracy.

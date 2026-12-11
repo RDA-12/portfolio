@@ -1,0 +1,27 @@
+---
+title: Smart Mushroom Cultivation IoT System
+slug: smart-mushroom-iot
+description: An IoT system that runs actuators (fan, heatlamp, mist maker) based on temperature and humidity read by sensor nodes
+pubDate: 2026-12-11
+updatedDate: 2026-12-11
+thumbnailUrl: /projects/smart-mushroom/thumbnail.jpg
+---
+
+## Summary
+
+An IoT system that runs actuators (fan, heatlamp, mist maker) based on temperature and humidity read by sensor nodes.
+This system has multiple sensor nodes, control panel, and companion app to monitor, control, and record mushroom production.
+I was in charge of developing the mobile app and software-side of the sensor node and control panel.
+I use Flutter to develop the app and Arduino for the sensor node and control panel.
+
+## Featured Features
+
+- Real-time sensor data
+- Remote control on app with offline control on control panel
+- Scheduled actuator run
+
+## Technical Challenges
+
+### Massive data points to be showed
+
+The app has a graph to show monthly sensor data. Each day, a sensor node produces 17K+ data points (data sent per 5 seconds) which will have 518K+ per month. I used fl_chart to show the data, but it crashed due to fl_chart unable to handle that much data. So, I decided to pre-compute the data. For example, when showing daily data, send computed daily data, not raw data to UI.

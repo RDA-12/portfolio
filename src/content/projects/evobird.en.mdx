@@ -1,0 +1,42 @@
+---
+title: Evobird - Multi-Tenant AI Chatbot platform
+slug: evobird-ai-chatbot
+description: evorbird was intended to help digital businesses to handle their customer messages from various platforms, including converting that message into sales
+pubDate: 2026-12-11
+updatedDate: 2026-12-11
+thumbnailUrl: /projects/evobird/thumbnail.png
+---
+
+## Summary
+
+Evorbird was intended to help digital businesses to handle their customer messages from various platforms, including converting that message into sales.
+That can be done by giving the AI capability to get dynamic data from the database.
+Storefront builder and autonomous WordPress content agent are additional features to support users' businesses.
+I was in charge of developing all pieces, including AI integration.
+I used FastAPI with Firestore for the backend and deployed it to Google Cloud Run which used Docker and NextJS for the web and deployed it to vercel.
+
+## Featured Features
+
+- Multi-platform messaging
+- AI chatbot
+- Autonomous WordPress content agent
+- AI token guardrails & metered billing
+- No-code storefront builder
+
+## Technical Challenges
+
+### Make AI know about users data
+
+ChatGPT was used as an AI model for the chatbot. Combination of system prompt and tool calling is used to make the AI model know about users data. The system prompt was used to set the AI configuration such as their communication tone and knowledge they need to know about the users businesses.. The tool gave to the AI such as getting product list, making new orders, and creating customer data.
+
+### Handle multiple messaging platform webhooks
+
+Each messaging platform has their own webhooks sent to their listener. To ensure maintainability, the message from each webhook will be mapped to the internal message data model.
+
+### Scheduled WordPress content post
+
+The autonomous WordPress content can be scheduled. Since we deployed the Rest API to Cloud Run which is a serverless service, we cannot set the scheduled job inside it. So, I decided to use Google Cloud Task. Each task has an ID which can be used to cancel the tasks when users need to cancel their autonomous WordPress content agent.
+
+### AI token guardrails
+
+I need to ensure that every response the AI makes is within users' limits. So, I decided to use the tiktoken package to compute the required token needed before making the actual calls to the AI API and check the computed token against users’ limits.

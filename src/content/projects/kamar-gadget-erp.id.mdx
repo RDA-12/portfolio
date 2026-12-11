@@ -1,0 +1,28 @@
+---
+title: Kamar Gadget ERP
+slug: kamar-gadget-erp
+description: Sistem ERP untuk retail elektronik di Bandung, termasuk modul finance, akuntansi, inventory, penjualan, dan pembelian
+pubDate: 2026-12-11
+updatedDate: 2026-12-11
+thumbnailUrl: /projects/kamar-gadget-erp/thumbnail.png
+---
+
+## Summary
+
+Sistem ERP yang komprehensif, dibuat untuk toko gadget multi-cabang. Proyek ini termasuk RestAPI, Web App, dan Mobile App.
+Saya bertanggung jawab untuk mengembangkan setiap lapisan dari sistemnya.
+Saya menggunakan FastAPI dengan PostgreSQL untuk backend dan dideploy ke VPS, Flutter dengan Bloc untuk mobile app,
+dan NextJS dengan Zustand untuk Web App.
+
+## Featured Features
+
+- Multi-cabang dengan kontrol HQ
+- Akuntantis double-entri otomatis
+- Pengelolaan inventory, pembelian, dan penjualan
+- Aplikasi mobile POS untuk penjualan, tukar tambah, dan servis
+
+## Technical Challenges
+
+### Keakuratan data finansial
+
+tipe data double (atau float di Python) punya masalah floating-point rounding errors yang membuatnya tidak cocok untuk data finansial. Jadi, saya memutuskan untuk menggunakan tipe data desimal untuk memastikan keakuratan data finansial.

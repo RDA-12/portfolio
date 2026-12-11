@@ -1,0 +1,41 @@
+---
+import type { Project } from "@/content.config"
+import ContentLayout from "./ContentLayout.astro"
+import { Image } from "astro:assets"
+import { Button } from "@/components/ui/button"
+import { ChevronLeft } from "lucide-react"
+import { getLangFromUrl, useTranslations } from "@/i18n/utils"
+
+type Props = {
+  project: Project
+}
+
+const { project } = Astro.props
+const lang = getLangFromUrl(Astro.url)
+const t = useTranslations(lang)
+---
+
+<ContentLayout
+  title={project.title}
+  slug={project.slug}
+  thumbnailUrl={project.thumbnailUrl}
+>
+  <main class="p-4 md:p-6">
+    <Button variant={"ghost"}>
+      <a href="/" class="inline-flex items-center">
+        <ChevronLeft />
+        {t("back")}
+      </a>
+    </Button>
+    <Image
+      src={project.thumbnailUrl}
+      alt={project.title}
+      width={672}
+      height={378}
+    />
+    <h1 class="text-3xl font-bold">{project.title}</h1>
+    <article>
+      <slot />
+    </article>
+  </main>
+</ContentLayout>
