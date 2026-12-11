@@ -35,14 +35,18 @@ export default function CollapsibleItem({ item }: CollapsibleItemProps) {
           </Avatar>
           <div className="flex flex-1 flex-col items-start">
             <div className="flex items-center gap-2">
-              <h3 className="text-base font-bold">{item.organization}</h3>
+              <h3 className="line-clamp-1 flex-1 text-start text-base font-bold">
+                {item.organization}
+              </h3>
               {open ? (
                 <ChevronDown size={16} className="text-muted-foreground" />
               ) : (
                 <ChevronUp size={16} className="text-muted-foreground" />
               )}
             </div>
-            <p className="text-muted-foreground text-sm">{item.title}</p>
+            <p className="text-muted-foreground line-clamp-1 text-start text-sm">
+              {item.title}
+            </p>
           </div>
           <p className="text-muted-foreground text-sm">
             {item.from} - {item.to}
