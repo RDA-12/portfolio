@@ -38,7 +38,10 @@ export default function Skills() {
   return (
     <div className="flex flex-row flex-wrap gap-2">
       {SKILLS.map((skill) => (
-        <div className="hover:bg-secondary hover:text-secondary-foreground flex flex-row items-center gap-2 rounded-4xl border bg-transparent px-4 py-2">
+        <div
+          key={skill.name}
+          className="hover:bg-secondary hover:text-secondary-foreground flex flex-row items-center gap-2 rounded-4xl border bg-transparent px-4 py-2"
+        >
           <skill.icon className="size-4 md:size-6" />
           <span className="text-sm md:text-base">{skill.name}</span>
         </div>
