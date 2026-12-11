@@ -1,7 +1,6 @@
 ---
 import "../styles/global.css"
 import { getLangFromUrl, useTranslations } from "../i18n/utils"
-import favicon from "@/assets/favicon.svg"
 
 type Props = {
   title: string
@@ -14,6 +13,7 @@ const t = useTranslations(lang)
 
 const { title, slug, thumbnailUrl } = Astro.props
 const canonicalUrl = "https://ridwandwiadani.my.id/" + slug
+const GTMID = "GTM-TWB7WW7S"
 ---
 
 <html lang={lang}>
@@ -51,6 +51,19 @@ const canonicalUrl = "https://ridwandwiadani.my.id/" + slug
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={t("description")} />
     <meta name="twitter:image" content={thumbnailUrl} />
+
+    <script
+      async
+      src=`https://www.googletagmanager.com/gtm.js?id=${GTMID}`
+    ></script>
+    <script is:inline define:vars={{ GTMID }}>
+      window.dataLayer = window.dataLayer || []
+      function gtag() {
+        dataLayer.push(arguments)
+      }
+      gtag("js", new Date())
+      gtag("config", GTMID)
+    </script>
   </head>
   <body class="size-full flex flex-col items-center">
     <div class="typeset typeset-docs max-w-[42em]">
