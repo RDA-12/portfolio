@@ -1,3 +1,5 @@
+import { useState } from "react"
+import { ChevronDown, ChevronUp } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar"
 import {
   Collapsible,
@@ -19,8 +21,10 @@ type CollapsibleItemProps = {
 }
 
 export default function CollapsibleItem({ item }: CollapsibleItemProps) {
+  const [open, setOpen] = useState(false)
+
   return (
-    <Collapsible>
+    <Collapsible open={open} onOpenChange={setOpen}>
       <CollapsibleTrigger className="hover:bg-secondary w-full rounded-2xl p-2">
         <div className="flex flex-row items-center gap-4">
           <Avatar size="lg">
@@ -30,7 +34,14 @@ export default function CollapsibleItem({ item }: CollapsibleItemProps) {
             </AvatarFallback>
           </Avatar>
           <div className="flex flex-1 flex-col items-start">
-            <h3 className="text-base font-bold">{item.organization}</h3>
+            <div className="flex items-center gap-2">
+              <h3 className="text-base font-bold">{item.organization}</h3>
+              {open ? (
+                <ChevronDown size={16} className="text-muted-foreground" />
+              ) : (
+                <ChevronUp size={16} className="text-muted-foreground" />
+              )}
+            </div>
             <p className="text-muted-foreground text-sm">{item.title}</p>
           </div>
           <p className="text-muted-foreground text-sm">
