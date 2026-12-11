@@ -16,6 +16,7 @@ const en = {
     "I love building systems to helps other people works. I spend a lot of my times with Flutter, React/NextJS, FastAPI, and NestJS to build that system. I can adapt with new technology. In fact, I was a mobile developer using Flutter at first, but transformed into developer who can build an entire system. So, I am happy when I could deliver great solutions for users.",
   workExperiencesTitle: "Work Experiences",
   skillsTitle: "Skills",
+  educationsTitle: "Educations",
 } as const
 
 const id: Record<keyof typeof en, string> = {
@@ -29,6 +30,7 @@ const id: Record<keyof typeof en, string> = {
     "Saya suka membuat sistem untuk membantu pekerjaan orang lain. Saya menghabiskan banyak waktu dengan Flutter, React/NextJS, FastAPI, dan NestJS untuk membuat sistem tersebut. Saya bisa beradaptasi dengan teknologi baru. Bahkan, awalnya Saya adalah seorang mobile developer yang menggunakan Flutter, tapi bertransformasi menjadi developer yang bisa membuat seluruh sistem. Jadi, Saya senang ketika bisa memberikan solusi untuk users.",
   workExperiencesTitle: "Pengalaman Kerja",
   skillsTitle: "Skills",
+  educationsTitle: "Pendidikan",
 } as const
 
 export const ui = {

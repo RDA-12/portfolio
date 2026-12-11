@@ -5,6 +5,7 @@ import { Image } from "astro:assets"
 import profile from "@/assets/profile.jpg"
 import WorkExperiences from "@/components/main/work-experiences"
 import Skills from "@/components/main/skills"
+import Educations from "@/components/main/educations"
 
 const lang = getLangFromUrl(Astro.url)
 const t = useTranslations(lang)
@@ -39,6 +40,10 @@ const t = useTranslations(lang)
   <section>
     <h2 class="text-2xl font-bold">{t("skillsTitle")}</h2>
     <Skills />
+  </section>
+  <section>
+    <h2 class="text-2xl font-bold">{t("educationsTitle")}</h2>
+    <Educations client:load lang={lang} />
   </section>
 </BaseLayout>
 
