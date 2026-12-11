@@ -51,12 +51,13 @@ const GTMID = "GTM-TWB7WW7S"
       async
       src=`https://www.googletagmanager.com/gtm.js?id=${GTMID}`
     ></script>
-    <script is:inline>
+    <script is:inline define:vars={{ GTMID }}>
       window.dataLayer = window.dataLayer || []
       function gtag() {
         dataLayer.push(arguments)
       }
       gtag("js", new Date())
+      gtag("config", GTMID)
     </script>
   </head>
   <body class="size-full flex flex-col items-center">
